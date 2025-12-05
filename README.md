@@ -21,18 +21,18 @@ The HTML output is fully self-contained and does not require any external resour
 
 To analyze a single openqa
 ```
-qesap_ansible_analyzer.py --get-openqa https://openqa.suse.de/tests/<ID> [OUTFILE]
+qesap_test_analyzer.py --get-openqa https://openqa.suse.de/tests/<ID> [OUTFILE]
 ```
 To compare 2 openqa tests:
 ```
-qesap_ansible_analyzer.py --get-openqa https://openqa.suse.de/tests/<ID> --get-openqa2 https://openqa.suse.de/tests/<ID> [OUTFILE]
+qesap_test_analyzer.py --get-openqa https://openqa.suse.de/tests/<ID> --get-openqa2 https://openqa.suse.de/tests/<ID> [OUTFILE]
 ```
 
 Alternatively, logs may be fetched directly from URLs or openQA test pages:
 
 ```
-qesap_ansible_analyzer.py --get-url URL [OUTFILE]
-qesap_ansible_analyzer.py LOGFILE [OUTFILE]
+qesap_test_analyzer.py --get-url URL [OUTFILE]
+qesap_test_analyzer.py LOGFILE [OUTFILE]
 ```
 For direct url links, use `--get-url2` if you want to compare 2 logs.
 
@@ -43,9 +43,9 @@ For direct url links, use `--get-url2` if you want to compare 2 logs.
 You may specify either local files, URLs, or openQA tests:
 
 ```
-qesap_ansible_analyzer.py log1.log --second-log log2.log -o report.html
+qesap_test_analyzer.py log1.log --second-log log2.log -o report.html
 
-qesap_ansible_analyzer_analyzer.py --get-openqa <ID1> --get-openqa2 <ID2> report.html
+qesap_test_analyzer_analyzer.py --get-openqa <ID1> --get-openqa2 <ID2> report.html
 ```
 The tool is mainly built to pass openqa test URLs, but local logfiles should work as well.
 
@@ -76,7 +76,7 @@ Open the resulting file in any browser.
 ## **4. Project structure**
 
 ```
-qesap_ansible_analyzer.py      # Main CLI tool
+qesap_test_analyzer.py         # Main CLI tool
 qesap_ansible_parser.py        # Parser for ansible logs
 qesap_ansible_html.py          # HTML generator
 smelt_package_fetcher.py       # Retrieves incident → package data from SMELT/openqa
